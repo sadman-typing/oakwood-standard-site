@@ -1,65 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oakwood Standard LLC | Professional Services</title>
-    <style>
-        body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 80px 20px;
-            background-color: #f9f9f9;
-        }
-        header {
-            border-bottom: 2px solid #333;
-            padding-bottom: 20px;
-            margin-bottom: 40px;
-        }
-        h1 {
-            font-size: 24px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        .content {
-            background: white;
-            padding: 40px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .contact-info {
-            margin-top: 40px;
-            font-size: 0.9em;
-            color: #666;
-        }
-        footer {
-            margin-top: 60px;
-            font-size: 0.8em;
-            text-align: center;
-            color: #999;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oakwood Standard LLC</title>
+  <meta name="description" content="Oakwood Standard LLC provides strategic technology consulting, digital asset management, and operational solutions for modern enterprises." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --accent: #1f4e79;
+      --accent-2: #0f172a;
+      --soft: #eef4ff;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(31, 78, 121, 0.10), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 54%, #ffffff 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      font-size: 19px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(31, 78, 121, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 560;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 84px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      color: var(--accent-2);
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      max-width: 630px;
+      font-size: 19px;
+      color: #475467;
+    }
+
+    .cta-row {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 720;
+      font-size: 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--accent-2);
+      color: white;
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.18);
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--accent-2);
+      border: 1px solid var(--line);
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(228, 231, 236, 0.92);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .info-title {
+      font-weight: 760;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .info-copy {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .section {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 76px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      color: var(--accent-2);
+    }
+
+    .section-note {
+      max-width: 430px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .service h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .service p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-band {
+      max-width: 1120px;
+      width: calc(100% - 48px);
+      margin: 0 auto 52px;
+      border-radius: 26px;
+      padding: 30px;
+      color: white;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.18);
+    }
+
+    .contact-band h2 {
+      color: white;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .contact-band p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .contact-band .button {
+      background: white;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      color: #98a2b3;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 56px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header,
+      .contact-band {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Oakwood Standard LLC</h1>
+  <div class="page">
+    <header class="nav" aria-label="Main navigation">
+      <a class="brand" href="#">
+        <span class="brand-mark">OS</span>
+        <span>Oakwood Standard LLC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#profile">Company</a>
+        <a href="mailto:admin@oakwoodstandard.com">Contact</a>
+      </nav>
     </header>
-    <div class="content">
-        <p>Oakwood Standard LLC is a premier professional services firm headquartered in San Francisco, California.</p>
-        <p>We provide strategic technology consulting, digital asset management, and specialized operational solutions for modern enterprises. Our team focuses on delivering excellence through streamlined processes and rigorous standard implementation.</p>
-        
-        <div class="contact-info">
-            <strong>Headquarters:</strong><br>
-            2261 Market Street STE 77683<br>
-            San Francisco, CA 94114<br><br>
-            <strong>Inquiries:</strong><br>
-            admin@oakwoodstandard.com
+
+    <main>
+      <section class="hero" id="profile">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Professional Services · San Francisco</div>
+          <h1>Strategic technology and operations support for modern enterprises.</h1>
+          <p class="lead">
+            Oakwood Standard LLC provides technology consulting, digital asset management, and specialized operational solutions for organizations seeking clarity, rigor, and scalable execution.
+          </p>
+          <div class="cta-row">
+            <a class="button primary" href="mailto:admin@oakwoodstandard.com">Start an inquiry</a>
+            <a class="button secondary" href="#services">View services</a>
+          </div>
         </div>
-    </div>
+
+        <aside class="hero-card" aria-label="Company information">
+          <div class="card-label">Company Profile</div>
+          <ul class="info-list">
+            <li class="info-item">
+              <div class="info-title">Headquarters</div>
+              <div class="info-copy">2261 Market Street STE 77683<br />San Francisco, CA 94114</div>
+            </li>
+            <li class="info-item">
+              <div class="info-title">Inquiries</div>
+              <div class="info-copy"><a href="mailto:admin@oakwoodstandard.com">admin@oakwoodstandard.com</a></div>
+            </li>
+            <li class="info-item">
+              <div class="info-title">Focus</div>
+              <div class="info-copy">Technology strategy, digital operations, and process standardization.</div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-header">
+          <h2>Focused services with a practical operating lens.</h2>
+          <p class="section-note">We help teams translate business priorities into reliable systems, structured workflows, and measurable execution plans.</p>
+        </div>
+        <div class="grid">
+          <article class="service">
+            <div class="service-icon">01</div>
+            <h3>Technology Consulting</h3>
+            <p>Strategic planning, systems evaluation, implementation planning, and technology operating model support.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon">02</div>
+            <h3>Digital Asset Management</h3>
+            <p>Structured asset workflows, governance, cataloging, and scalable management processes for digital operations.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon">03</div>
+            <h3>Operational Solutions</h3>
+            <p>Process standardization, execution support, documentation, and workflow optimization for growing organizations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-band">
+        <div>
+          <h2>Let’s discuss your operational needs.</h2>
+          <p>Contact Oakwood Standard LLC for professional service inquiries.</p>
+        </div>
+        <a class="button" href="mailto:admin@oakwoodstandard.com">admin@oakwoodstandard.com</a>
+      </section>
+    </main>
+
     <footer>
-        &copy; 2026 Oakwood Standard LLC. All rights reserved.
+      <div class="footer-inner">
+        <span>© 2026 Oakwood Standard LLC. All rights reserved.</span>
+        <span>San Francisco, California</span>
+      </div>
     </footer>
+  </div>
 </body>
 </html>
